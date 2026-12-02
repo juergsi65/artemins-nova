@@ -235,6 +235,12 @@
         </activity>
 
 
+        <!-- NOVA PURE (Phase 2): Komponenten-Galerie, nur per adb erreichbar -->
+        <activity
+            android:name=".nova.NovaGalleryActivity"
+            android:exported="true"
+            android:screenOrientation="landscape"
+            android:theme="@style/Theme.Nova.Pure" />
         <activity android:name=".DebugInfoActivity"
             android:launchMode="singleTask"/>
 

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NOVA PURE: Theme und Text-Stile. Farben, die zur Laufzeit wechseln (Akzent, Hell/Dunkel),
+     setzen die Komponenten selbst über NovaTokens. -->
+<resources>
+    <style name="Base.Theme.Nova.Pure" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/nova_dark_bg</item>
+        <item name="android:colorBackground">@color/nova_dark_bg</item>
+        <item name="android:statusBarColor">@color/nova_dark_bg</item>
+        <item name="android:navigationBarColor">@color/nova_dark_bg</item>
+        <item name="colorPrimary">@color/nova_accent</item>
+        <item name="colorAccent">@color/nova_accent</item>
+        <item name="colorOnPrimary">@color/nova_on_accent</item>
+        <item name="android:textColorPrimary">@color/nova_dark_text_primary</item>
+        <item name="android:textColorSecondary">@color/nova_dark_text_secondary</item>
+        <item name="fontFamily">@font/nova_inter</item>
+        <item name="android:fontFamily">@font/nova_inter</item>
+    </style>
+
+    <style name="Theme.Nova.Pure" parent="Base.Theme.Nova.Pure" />
+
+    <style name="Nova.Text" parent="">
+        <item name="android:textColor">@color/nova_dark_text_primary</item>
+        <item name="fontFamily">@font/nova_inter</item>
+        <item name="android:fontFamily">@font/nova_inter</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Nova.Text.Display">
+        <item name="android:textSize">@dimen/nova_text_display</item>
+        <item name="fontFamily">@font/nova_spacegrotesk_semibold</item>
+        <item name="android:fontFamily">@font/nova_spacegrotesk_semibold</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+    <style name="Nova.Text.H1">
+        <item name="android:textSize">@dimen/nova_text_h1</item>
+        <item name="fontFamily">@font/nova_spacegrotesk_semibold</item>
+        <item name="android:fontFamily">@font/nova_spacegrotesk_semibold</item>
+    </style>
+    <style name="Nova.Text.H2">
+        <item name="android:textSize">@dimen/nova_text_h2</item>
+        <item name="fontFamily">@font/nova_spacegrotesk_semibold</item>
+        <item name="android:fontFamily">@font/nova_spacegrotesk_semibold</item>
+    </style>
+    <style name="Nova.Text.H3">
+        <item name="android:textSize">@dimen/nova_text_h3</item>
+        <item name="fontFamily">@font/nova_spacegrotesk_semibold</item>
+        <item name="android:fontFamily">@font/nova_spacegrotesk_semibold</item>
+    </style>
+    <style name="Nova.Text.Body">
+        <item name="android:textSize">@dimen/nova_text_body</item>
+        <item name="android:textColor">@color/nova_dark_text_secondary</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+    </style>
+    <style name="Nova.Text.BodySmall">
+        <item name="android:textSize">@dimen/nova_text_body_small</item>
+        <item name="android:textColor">@color/nova_dark_text_secondary</item>
+    </style>
+    <style name="Nova.Text.Caption">
+        <item name="android:textSize">@dimen/nova_text_caption</item>
+        <item name="android:textColor">@color/nova_dark_text_muted</item>
+        <item name="fontFamily">@font/nova_inter_semibold</item>
+        <item name="android:fontFamily">@font/nova_inter_semibold</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+    <style name="Nova.Text.Button">
+        <item name="android:textSize">@dimen/nova_text_body</item>
+        <item name="fontFamily">@font/nova_inter_semibold</item>
+        <item name="android:fontFamily">@font/nova_inter_semibold</item>
+    </style>
+</resources>

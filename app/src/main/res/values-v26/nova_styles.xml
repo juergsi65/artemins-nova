@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- NOVA PURE: System-Fokus-Highlight aus, NOVA zeichnet den Fokus selbst -->
+    <style name="Theme.Nova.Pure" parent="Base.Theme.Nova.Pure">
+        <item name="android:defaultFocusHighlightEnabled">false</item>
+    </style>
+</resources>
