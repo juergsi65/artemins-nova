@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NOVA PURE: Texte (Deutsch). -->
+<resources>
+    <string name="nova_brand" translatable="false">NOVA</string>
+    <string name="nova_tab_home">Startseite</string>
+    <string name="nova_tab_library">Bibliothek</string>
+    <string name="nova_tab_pcs">PCs</string>
+    <string name="nova_tab_settings">Einstellungen</string>
+
+    <string name="nova_hint_a" translatable="false">A</string>
+    <string name="nova_hint_b" translatable="false">B</string>
+    <string name="nova_hint_x" translatable="false">X</string>
+    <string name="nova_hint_y" translatable="false">Y</string>
+    <string name="nova_hint_select">Auswählen</string>
+    <string name="nova_hint_back">Zurück</string>
+    <string name="nova_hint_options">Optionen</string>
+    <string name="nova_hint_search">Suche</string>
+
+    <string name="nova_action_play">Spiel starten</string>
+    <string name="nova_action_resume">Fortsetzen</string>
+    <string name="nova_action_details">Details</string>
+
+    <string name="nova_host_online">Online</string>
+    <string name="nova_host_offline">Offline</string>
+    <string name="nova_host_paired">Gekoppelt</string>
+    <string name="nova_host_unpaired">Nicht gekoppelt</string>
+    <string name="nova_host_busy">Spiel läuft</string>
+    <string name="nova_host_checking">Wird geprüft …</string>
+    <string name="nova_host_add">PC hinzufügen</string>
+    <string name="nova_host_add_sub">PIN-Kopplung oder IP-Adresse</string>
+
+    <string name="nova_quality_excellent">Ausgezeichnet</string>
+    <string name="nova_quality_good">Gut</string>
+    <string name="nova_quality_weak">Schwach</string>
+    <string name="nova_quality_unknown">Unbekannt</string>
+
+    <string name="nova_hud_latency">%1$d ms</string>
+    <string name="nova_hud_fps">%1$d FPS</string>
+    <string name="nova_hud_bitrate">%1$.1f Mbit/s</string>
+    <string name="nova_hud_loss">%1$.1f %% Verlust</string>
+
+    <string name="nova_on">An</string>
+    <string name="nova_off">Aus</string>
+    <string name="nova_color_hue">Farbton</string>
+    <string name="nova_color_lightness">Helligkeit</string>
+    <string name="nova_color_hex">HEX eingeben</string>
+    <string name="nova_color_custom">Eigene Farbe</string>
+    <string name="nova_color_contrast_ok">Kontrast %1$s:1 – erfüllt</string>
+    <string name="nova_color_contrast_adjusted">Kontrast zu niedrig – angepasst auf %1$s</string>
+    <string name="nova_color_hex_invalid">Ungültige Farbe. Format: #RRGGBB</string>
+    <string name="nova_ok">OK</string>
+    <string name="nova_cancel">Abbrechen</string>
+</resources>

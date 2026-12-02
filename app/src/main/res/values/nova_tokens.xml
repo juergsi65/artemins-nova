@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    NOVA PURE: zentrale Design-Tokens.
+    Referenz: Design-Canvas 1920x1080 px = 960x540 dp (TV xhdpi, 1 dp = 2 px).
+    Alle Werte hier in dp/sp = Canvas-px / 2. Laufzeitwerte (Akzent, Radius-Set,
+    Kachelgröße, Animationsmodus, Hell/Dunkel) löst com.limelight.nova.NovaTokens auf.
+-->
+<resources>
+    <!-- Farben: Dunkel (Standard) -->
+    <color name="nova_dark_bg">#080D16</color>
+    <color name="nova_dark_bg_secondary">#0D1521</color>
+    <color name="nova_dark_surface">#111C2B</color>
+    <color name="nova_dark_surface_elevated">#172538</color>
+    <color name="nova_dark_surface_focused">#1B3043</color>
+    <color name="nova_dark_text_primary">#F4F7FA</color>
+    <color name="nova_dark_text_secondary">#AAB8C9</color>
+    <color name="nova_dark_text_muted">#77889D</color>
+    <color name="nova_dark_border">#253548</color>
+
+    <!-- Farben: Hell -->
+    <color name="nova_light_bg">#F3F6FA</color>
+    <color name="nova_light_bg_secondary">#E7EDF4</color>
+    <color name="nova_light_surface">#FFFFFF</color>
+    <color name="nova_light_surface_elevated">#F8FAFC</color>
+    <color name="nova_light_surface_focused">#DCE9F2</color>
+    <color name="nova_light_text_primary">#0B1522</color>
+    <color name="nova_light_text_secondary">#3C4C60</color>
+    <color name="nova_light_text_muted">#56667A</color>
+    <color name="nova_light_border">#C9D4E1</color>
+
+    <!-- Akzent & Status -->
+    <color name="nova_accent">#42DDF4</color>
+    <color name="nova_accent_muted">#174653</color>
+    <color name="nova_on_accent">#06121C</color>
+    <color name="nova_success">#48D597</color>
+    <color name="nova_warning">#F3C969</color>
+    <color name="nova_error">#FF727C</color>
+    <color name="nova_focus_inner">#FFFFFF</color>
+    <color name="nova_scrim_stream">#99040812</color>
+
+    <!-- Akzent-Presets (8) -->
+    <string-array name="nova_pure_accent_presets" translatable="false">
+        <item>#42DDF4</item>
+        <item>#4C8DFF</item>
+        <item>#9B8CFF</item>
+        <item>#48D597</item>
+        <item>#F3C969</item>
+        <item>#FF8A65</item>
+        <item>#FF6FAE</item>
+        <item>#D6DEE8</item>
+    </string-array>
+
+    <!-- Typografie (sp = px / 2) -->
+    <dimen name="nova_text_display">32sp</dimen>
+    <dimen name="nova_text_h1">24sp</dimen>
+    <dimen name="nova_text_h2">20sp</dimen>
+    <dimen name="nova_text_h3">16sp</dimen>
+    <dimen name="nova_text_body">14sp</dimen>
+    <dimen name="nova_text_body_small">12sp</dimen>
+    <dimen name="nova_text_caption">12sp</dimen>
+
+    <!-- Abstände: 8, 16, 24, 32, 48, 64 px -->
+    <dimen name="nova_space_1">4dp</dimen>
+    <dimen name="nova_space_2">8dp</dimen>
+    <dimen name="nova_space_3">12dp</dimen>
+    <dimen name="nova_space_4">16dp</dimen>
+    <dimen name="nova_space_6">24dp</dimen>
+    <dimen name="nova_space_8">32dp</dimen>
+    <dimen name="nova_safe_area">24dp</dimen>
+    <dimen name="nova_content_margin">48dp</dimen>
+
+    <!-- Radien (Standard-Set „Weich“): 8 / 12 / 18 px -->
+    <dimen name="nova_radius_small">4dp</dimen>
+    <dimen name="nova_radius_medium">6dp</dimen>
+    <dimen name="nova_radius_large">9dp</dimen>
+    <dimen name="nova_radius_pill">500dp</dimen>
+
+    <!-- Fokus -->
+    <dimen name="nova_focus_stroke">1.5dp</dimen>
+    <dimen name="nova_focus_inner_stroke">1dp</dimen>
+    <dimen name="nova_focus_glow">12dp</dimen>
+    <item name="nova_scale_tile" format="float" type="dimen">1.08</item>
+    <item name="nova_scale_button" format="float" type="dimen">1.05</item>
+    <item name="nova_scale_row" format="float" type="dimen">1.02</item>
+    <item name="nova_scale_pressed" format="float" type="dimen">1.02</item>
+    <item name="nova_alpha_unfocused" format="float" type="dimen">0.78</item>
+
+    <!-- Komponenten -->
+    <dimen name="nova_button_height">36dp</dimen>
+    <dimen name="nova_button_padding">20dp</dimen>
+    <dimen name="nova_topbar_height">40dp</dimen>
+    <dimen name="nova_badge_height">20dp</dimen>
+    <dimen name="nova_settings_row_height">40dp</dimen>
+    <dimen name="nova_tile_width_compact">80dp</dimen>
+    <dimen name="nova_tile_width_normal">96dp</dimen>
+    <dimen name="nova_tile_width_large">120dp</dimen>
+    <dimen name="nova_hint_glyph">20dp</dimen>
+
+    <!-- Animationen (ms) -->
+    <integer name="nova_anim_focus">160</integer>
+    <integer name="nova_anim_press">90</integer>
+    <integer name="nova_anim_page">220</integer>
+    <integer name="nova_anim_artwork">240</integer>
+    <integer name="nova_anim_overlay">180</integer>
+    <integer name="nova_anim_reduced">120</integer>
+</resources>
