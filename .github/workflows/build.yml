@@ -1,0 +1,43 @@
+# NOVA: baut die signierte Release-APK für Google TV (arm64) und hängt sie als Artefakt an.
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - name: NDK installieren
+        run: echo "y" | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.0.12077973"
+
+      - name: Keystore aus Secret
+        env:
+          KEYSTORE_B64: ${{ secrets.NOVA_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/nova.jks"
+            echo "NOVA_KEYSTORE=$RUNNER_TEMP/nova.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Kein NOVA_KEYSTORE_B64-Secret – APK ist unsigniert und nicht installierbar."
+          fi
+
+      - name: Build
+        env:
+          NOVA_KEYSTORE_PASSWORD: ${{ secrets.NOVA_KEYSTORE_PASSWORD }}
+        run: ./gradlew --no-daemon assembleNonRoot_gameRelease
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nova-apk
+          path: app/build/outputs/apk/nonRoot_game/release/*arm64-v8a*.apk
