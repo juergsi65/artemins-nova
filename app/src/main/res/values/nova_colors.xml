@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NOVA: Grundfarben des Konsolen-Designs -->
+<resources>
+    <color name="nova_bg">#FF070B16</color>
+    <color name="nova_bg_top">#FF131C36</color>
+    <color name="nova_text_primary">#FFFFFFFF</color>
+    <color name="nova_text_secondary">#B3FFFFFF</color>
+    <color name="nova_text_hint">#80FFFFFF</color>
+    <color name="nova_tile_bg">#FF1B2237</color>
+</resources>

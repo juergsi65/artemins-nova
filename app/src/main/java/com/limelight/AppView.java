@@ -9,6 +9,9 @@ import com.google.android.material.floatingactionbutton.ExtendedFloatingActionBu
 import com.limelight.computers.ComputerManagerListener;
 import com.limelight.computers.ComputerManagerService;
 import com.limelight.grid.AppGridAdapter;
+import com.limelight.nova.NovaRowAdapter;
+import com.limelight.nova.NovaRowView;
+import com.limelight.nova.NovaTheme;
 import com.limelight.nvstream.http.ComputerDetails;
 import com.limelight.nvstream.http.NvApp;
 import com.limelight.nvstream.http.NvHTTP;
@@ -32,7 +35,12 @@ import android.content.ServiceConnection;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
+import android.graphics.RenderEffect;
+import android.graphics.Shader;
 import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -52,11 +60,23 @@ import android.widget.AdapterView.AdapterContextMenuInfo;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import org.xmlpull.v1.XmlPullParserException;
 
 public class AppView extends AppCompatActivity implements AdapterFragmentCallbacks {
     private AppGridAdapter appGridAdapter;
+
+    // NOVA: Konsolen-Design
+    private String novaLayout;
+    private int novaAccent;
+    private NovaRowView novaRow;
+    private ImageView novaHero;
+    private TextView novaTitle;
+    private TextView novaSubtitle;
+    private int novaFocusedPos = RecyclerView.NO_POSITION;
+    private boolean novaInitialFocusDone;
     private String uuidString;
     private ShortcutHelper shortcutHelper;
 
@@ -144,6 +164,12 @@ public class AppView extends AppCompatActivity implements AdapterFragmentCallbac
                         @Override
                         public void run() {
                             if (isFinishing() || isChangingConfigurations()) {
+                                return;
+                            }
+
+                            // NOVA: Horizon-Layout nutzt die RecyclerView-Leiste statt des Grid-Fragments
+                            if (isNovaHorizon()) {
+                                attachNovaRow();
                                 return;
                             }
 
@@ -304,7 +330,18 @@ public class AppView extends AppCompatActivity implements AdapterFragmentCallbac
 
         UiHelper.setLocale(this);
 
-        setContentView(R.layout.activity_app_view);
+        novaLayout = NovaTheme.getLayout(this);
+        novaAccent = NovaTheme.getAccent(this);
+        if (isNovaHorizon()) {
+            setContentView(R.layout.activity_app_view_nova);
+            setupNovaViews();
+        }
+        else {
+            setContentView(R.layout.activity_app_view);
+            if (NovaTheme.LAYOUT_GRID.equals(novaLayout)) {
+                findViewById(android.R.id.content).setBackgroundResource(R.drawable.nova_bg_gradient);
+            }
+        }
 
         // Allow floating expanded PiP overlays while browsing apps
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -391,6 +428,12 @@ public class AppView extends AppCompatActivity implements AdapterFragmentCallbac
     @Override
     protected void onResume() {
         super.onResume();
+
+        // NOVA: Design in den Einstellungen geändert -> Ansicht neu aufbauen
+        if (!NovaTheme.getLayout(this).equals(novaLayout) || NovaTheme.getAccent(this) != novaAccent) {
+            recreate();
+            return;
+        }
 
         // Display a decoder crash notification if we've returned after a crash
         UiHelper.showDecoderCrashDialog(this);
@@ -747,32 +790,181 @@ public class AppView extends AppCompatActivity implements AdapterFragmentCallbac
             @Override
             public void onItemClick(AdapterView<?> arg0, View arg1, int pos,
                                     long id) {
-                AppObject app = (AppObject) appGridAdapter.getItem(pos);
-
-                // Only open the context menu if something is running, otherwise start it
-                if (lastRunningAppId != 0) {
-                    if (prefConfig.resumeWithoutConfirm && lastRunningAppId == app.app.getAppId()) {
-                        ServerHelper.doStart(AppView.this, app.app, computer, managerBinder, prefConfig.useVirtualDisplay);
-                    } else {
-                        openContextMenu(arg1);
-                    }
-                } else {
-                    if (prefConfig.useVirtualDisplay && !(computer.vDisplaySupported && computer.vDisplayDriverReady)) {
-                        UiHelper.displayVdisplayConfirmationDialog(
-                                AppView.this,
-                                computer,
-                                () -> ServerHelper.doStart(AppView.this, app.app, computer, managerBinder, true),
-                                null
-                        );
-                    } else {
-                        ServerHelper.doStart(AppView.this, app.app, computer, managerBinder, prefConfig.useVirtualDisplay);
-                    }
-                }
+                onAppClicked(arg1, pos);
             }
         });
+        if (NovaTheme.LAYOUT_GRID.equals(novaLayout)) {
+            setupNovaGridFocus(listView);
+        }
         UiHelper.applyStatusBarPadding(listView);
         registerForContextMenu(listView);
         listView.requestFocus();
+    }
+
+    // ---------------------------------------------------------------------
+    // NOVA: Konsolen-Design
+    // ---------------------------------------------------------------------
+
+    private boolean isNovaHorizon() {
+        return NovaTheme.LAYOUT_HORIZON.equals(novaLayout);
+    }
+
+    private void onAppClicked(View view, int pos) {
+        AppObject app = (AppObject) appGridAdapter.getItem(pos);
+
+        // Only open the context menu if something is running, otherwise start it
+        if (lastRunningAppId != 0) {
+            if (prefConfig.resumeWithoutConfirm && lastRunningAppId == app.app.getAppId()) {
+                ServerHelper.doStart(AppView.this, app.app, computer, managerBinder, prefConfig.useVirtualDisplay);
+            } else {
+                openContextMenu(view);
+            }
+        } else {
+            if (prefConfig.useVirtualDisplay && !(computer.vDisplaySupported && computer.vDisplayDriverReady)) {
+                UiHelper.displayVdisplayConfirmationDialog(
+                        AppView.this,
+                        computer,
+                        () -> ServerHelper.doStart(AppView.this, app.app, computer, managerBinder, true),
+                        null
+                );
+            } else {
+                ServerHelper.doStart(AppView.this, app.app, computer, managerBinder, prefConfig.useVirtualDisplay);
+            }
+        }
+    }
+
+    private void setupNovaViews() {
+        novaRow = findViewById(R.id.novaRow);
+        novaHero = findViewById(R.id.novaHero);
+        novaTitle = findViewById(R.id.novaTitle);
+        novaSubtitle = findViewById(R.id.novaSubtitle);
+
+        novaRow.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
+        novaRow.setItemAnimator(null);
+
+        // Statischer Weichzeichner auf dem Spielbild (nur Android 12+, kostet nichts beim Scrollen)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            novaHero.setRenderEffect(RenderEffect.createBlurEffect(28f, 28f, Shader.TileMode.CLAMP));
+        }
+    }
+
+    private void attachNovaRow() {
+        NovaRowAdapter adapter = new NovaRowAdapter(appGridAdapter, novaAccent, new NovaRowAdapter.Listener() {
+            @Override
+            public void onAppClicked(View view, int position) {
+                AppView.this.onAppClicked(view, position);
+            }
+
+            @Override
+            public void onAppFocused(View view, int position) {
+                showNovaApp(view, position);
+            }
+        });
+        adapter.registerAdapterDataObserver(new RecyclerView.AdapterDataObserver() {
+            @Override
+            public void onChanged() {
+                // Laufstatus kann sich geändert haben -> Untertitel aktualisieren
+                if (novaFocusedPos != RecyclerView.NO_POSITION && novaFocusedPos < appGridAdapter.getCount()) {
+                    updateNovaSubtitle((AppObject) appGridAdapter.getItem(novaFocusedPos));
+                }
+                requestNovaInitialFocus();
+            }
+        });
+        novaRow.setAdapter(adapter);
+        registerForContextMenu(novaRow);
+        requestNovaInitialFocus();
+    }
+
+    private void requestNovaInitialFocus() {
+        if (novaInitialFocusDone || appGridAdapter.getCount() == 0) {
+            return;
+        }
+        novaRow.post(() -> {
+            if (novaInitialFocusDone) {
+                return;
+            }
+            RecyclerView.LayoutManager lm = novaRow.getLayoutManager();
+            View first = lm != null ? lm.findViewByPosition(0) : null;
+            if (first != null && first.requestFocus()) {
+                novaInitialFocusDone = true;
+            }
+        });
+    }
+
+    private void showNovaApp(View tile, int position) {
+        AppObject app = (AppObject) appGridAdapter.getItem(position);
+        novaTitle.setText(app.app.getAppName());
+        updateNovaSubtitle(app);
+
+        if (position == novaFocusedPos) {
+            return;
+        }
+        novaFocusedPos = position;
+
+        ImageView tileImage = tile.findViewById(R.id.grid_image);
+        Drawable drawable = tileImage != null ? tileImage.getDrawable() : null;
+        if (!(drawable instanceof BitmapDrawable) || ((BitmapDrawable) drawable).getBitmap() == null) {
+            return;
+        }
+        final Bitmap bitmap = ((BitmapDrawable) drawable).getBitmap();
+
+        // Weiche Überblendung des Hintergrundbilds
+        novaHero.animate().cancel();
+        novaHero.animate()
+                .alpha(0f)
+                .setDuration(120)
+                .withEndAction(() -> {
+                    novaHero.setImageBitmap(bitmap);
+                    novaHero.animate().alpha(0.6f).setDuration(240).start();
+                })
+                .start();
+    }
+
+    private void updateNovaSubtitle(AppObject app) {
+        if (app.isRunning) {
+            novaSubtitle.setText(R.string.nova_status_running);
+        }
+        else if (app.isHidden) {
+            novaSubtitle.setText(R.string.nova_status_hidden);
+        }
+        else {
+            novaSubtitle.setText(R.string.nova_status_ready);
+        }
+    }
+
+    /** Grid-Modus: Akzentrahmen + Zoom auf der ausgewählten Kachel statt Standard-Selector. */
+    private void setupNovaGridFocus(AbsListView listView) {
+        listView.setSelector(new ColorDrawable(Color.TRANSPARENT));
+        listView.setClipChildren(false);
+        listView.setClipToPadding(false);
+        listView.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            private View selected;
+
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                if (selected != null && selected != view) {
+                    NovaTheme.applyFocus(selected, false, novaAccent);
+                }
+                selected = view;
+                if (view != null) {
+                    NovaTheme.applyFocus(view, true, novaAccent);
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                if (selected != null) {
+                    NovaTheme.applyFocus(selected, false, novaAccent);
+                    selected = null;
+                }
+            }
+        });
+        listView.setOnFocusChangeListener((v, hasFocus) -> {
+            View sel = listView.getSelectedView();
+            if (sel != null) {
+                NovaTheme.applyFocus(sel, hasFocus, novaAccent);
+            }
+        });
     }
 
     public static class AppObject {

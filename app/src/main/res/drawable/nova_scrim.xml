@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NOVA: Abdunklung über dem Spielbild, damit Text lesbar bleibt -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <gradient
+                android:angle="270"
+                android:startColor="#66070B16"
+                android:centerColor="#33070B16"
+                android:endColor="#F2070B16" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <gradient
+                android:angle="0"
+                android:startColor="#CC070B16"
+                android:centerColor="#00070B16"
+                android:endColor="#00070B16" />
+        </shape>
+    </item>
+</layer-list>

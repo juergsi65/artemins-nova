@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NOVA: Texte des Konsolen-Designs (Deutsch) -->
+<resources>
+    <string name="nova_category">Nova Design</string>
+    <string name="nova_layout_title">Layout</string>
+    <string name="nova_accent_title">Akzentfarbe</string>
+    <string name="nova_status_ready">Bereit zum Spielen</string>
+    <string name="nova_status_running">Läuft gerade · OK zum Fortsetzen</string>
+    <string name="nova_status_hidden">Ausgeblendet</string>
+    <string name="nova_hints">OK  Spielen     ·     OK lang drücken  Optionen     ·     Zurück  PCs</string>
+
+    <string-array name="nova_layout_names">
+        <item>Horizon (Leiste mit großem Spielbild)</item>
+        <item>Grid (Kachelraster)</item>
+        <item>Klassisch (Artemis)</item>
+    </string-array>
+    <string-array name="nova_layout_values" translatable="false">
+        <item>horizon</item>
+        <item>grid</item>
+        <item>classic</item>
+    </string-array>
+
+    <string-array name="nova_accent_names">
+        <item>Nova Blau</item>
+        <item>Grün</item>
+        <item>Violett</item>
+        <item>Rot</item>
+        <item>Orange</item>
+        <item>Pink</item>
+        <item>Türkis</item>
+        <item>Weiß</item>
+    </string-array>
+    <string-array name="nova_accent_values" translatable="false">
+        <item>#2D7BFF</item>
+        <item>#22C55E</item>
+        <item>#8B5CF6</item>
+        <item>#EF4444</item>
+        <item>#F59E0B</item>
+        <item>#EC4899</item>
+        <item>#14B8A6</item>
+        <item>#F5F5F5</item>
+    </string-array>
+</resources>

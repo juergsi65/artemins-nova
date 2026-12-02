@@ -4,6 +4,29 @@
     xmlns:seekbar="http://schemas.moonlight-stream.com/apk/res/seekbar"
     app:iconSpaceReserved="false">
 
+    <!-- NOVA: Konsolen-Design -->
+    <PreferenceCategory
+        android:key="category_nova"
+        android:title="@string/nova_category"
+        app:iconSpaceReserved="false">
+        <ListPreference
+            android:defaultValue="horizon"
+            android:entries="@array/nova_layout_names"
+            android:entryValues="@array/nova_layout_values"
+            android:key="nova_layout"
+            android:summary="%s"
+            android:title="@string/nova_layout_title"
+            app:iconSpaceReserved="false" />
+        <ListPreference
+            android:defaultValue="#2D7BFF"
+            android:entries="@array/nova_accent_names"
+            android:entryValues="@array/nova_accent_values"
+            android:key="nova_accent"
+            android:summary="%s"
+            android:title="@string/nova_accent_title"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
     <PreferenceCategory
         android:key="category_video_settings"
         android:title="@string/category_video_settings"
