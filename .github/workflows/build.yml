@@ -29,7 +29,7 @@ jobs:
             echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/nova.jks"
             echo "NOVA_KEYSTORE=$RUNNER_TEMP/nova.jks" >> "$GITHUB_ENV"
           else
-            echo "::warning::Kein NOVA_KEYSTORE_B64-Secret – APK ist unsigniert und nicht installierbar."
+            echo "::warning::Kein NOVA_KEYSTORE_B64-Secret – APK wird mit Debug-Schlüssel signiert (Updates nur per Neuinstallation)."
           fi
 
       - name: Build

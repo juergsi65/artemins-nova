@@ -149,9 +149,8 @@ android {
             resValue "string", "app_label", "Nova"
             resValue "string", "app_label_root", "Nova (Root)"
             resValue "string", "app_label_game", "Nova (Game)"
-            if (System.getenv("NOVA_KEYSTORE")) {
-                signingConfig signingConfigs.nova
-            }
+            // Ohne Secret: Debug-Schlüssel des Build-Rechners (installierbar, aber Updates brauchen Neuinstallation)
+            signingConfig System.getenv("NOVA_KEYSTORE") ? signingConfigs.nova : signingConfigs.debug
 
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
